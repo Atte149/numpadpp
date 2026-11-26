@@ -36,7 +36,7 @@ jobs:
 
       - name: Verify bundle
         run: |
-          flatpak info --user io.github.numpadpp | grep -E "Version|License"
+          flatpak info --user io.github.numpadpp
           ls -lh dist/io.github.numpadpp.flatpak
 
       - name: Prepare release asset
