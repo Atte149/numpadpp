@@ -1,0 +1,14 @@
+[Unit]
+Description=Numpad++ — перехватчик команд и макросов нампада
+PartOf=graphical-session.target
+After=graphical-session.target
+
+[Service]
+Type=simple
+ExecStart=@BIN_DIR@/numpadpp-daemon
+ExecReload=/bin/kill -HUP $MAINPID
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=graphical-session.target

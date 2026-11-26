@@ -1,0 +1,215 @@
+/* ===== Статус-пилюля в шапке ===== */
+.status-pill-btn {
+    border-radius: 999px;
+    padding: 4px 12px;
+    min-height: 28px;
+}
+
+.status-dot {
+    min-width: 8px;
+    min-height: 8px;
+    border-radius: 999px;
+}
+
+.status-dot.online {
+    background-color: @success_color;
+}
+
+.status-dot.passthrough {
+    background-color: @accent_color;
+}
+
+.status-dot.warning {
+    background-color: @warning_color;
+}
+
+.status-dot.error {
+    background-color: @error_color;
+}
+
+.status-dot.offline {
+    background-color: alpha(@window_fg_color, 0.35);
+}
+
+/* ===== Корпус и кейкапы нампада ===== */
+.numpad-chassis {
+    background-color: alpha(@window_fg_color, 0.045);
+    border: 1px solid alpha(@window_fg_color, 0.09);
+    border-radius: 20px;
+    padding: 14px;
+    box-shadow: inset 0 1px 2px alpha(black, 0.06);
+}
+
+.numpad-key {
+    min-width: 78px;
+    min-height: 72px;
+    border-radius: 13px;
+    padding: 8px 8px 7px 8px;
+    background-color: @card_bg_color;
+    border: 1px solid alpha(@window_fg_color, 0.11);
+    box-shadow: 0 2px 0 alpha(@window_fg_color, 0.09), 0 1px 2px alpha(black, 0.06);
+    transition: background-color 110ms ease, border-color 110ms ease, box-shadow 110ms ease;
+}
+
+.numpad-key:hover {
+    background-color: mix(@card_bg_color, @window_fg_color, 0.04);
+    border-color: alpha(@window_fg_color, 0.18);
+}
+
+.numpad-key:active {
+    box-shadow: 0 0 0 transparent;
+}
+
+.numpad-key.bound {
+    background-color: mix(@card_bg_color, @accent_bg_color, 0.09);
+    border-color: alpha(@accent_bg_color, 0.42);
+}
+
+.numpad-key.bound:hover {
+    background-color: mix(@card_bg_color, @accent_bg_color, 0.14);
+}
+
+.numpad-key:checked {
+    border-color: @accent_bg_color;
+    background-color: mix(@card_bg_color, @accent_bg_color, 0.18);
+    box-shadow: inset 0 0 0 2px @accent_bg_color, 0 2px 6px alpha(@accent_bg_color, 0.18);
+}
+
+.numpad-key.key-live-active {
+    background-color: @accent_bg_color;
+    color: @accent_fg_color;
+    border-color: @accent_bg_color;
+    box-shadow: 0 0 0 3px alpha(@accent_bg_color, 0.32);
+}
+
+.numpad-key.extra-key {
+    min-width: 92px;
+    min-height: 48px;
+    padding: 6px 10px;
+    border-radius: 11px;
+}
+
+.key-cap {
+    font-weight: 700;
+    font-size: 12.5pt;
+    letter-spacing: -0.01em;
+}
+
+.key-cap-muted {
+    font-weight: 600;
+    font-size: 12pt;
+    opacity: 0.72;
+}
+
+.key-summary {
+    font-size: 8.5pt;
+    font-weight: 500;
+    opacity: 0.88;
+}
+
+/* ===== Сегментный переключатель режима (Макросы / Цифры) ===== */
+.mode-switcher {
+    background-color: alpha(@window_fg_color, 0.06);
+    border-radius: 12px;
+    padding: 3px;
+}
+
+.mode-switcher button {
+    border-radius: 9px;
+    padding: 5px 12px;
+    font-weight: 600;
+    font-size: 9.5pt;
+    background: transparent;
+    box-shadow: none;
+    border: none;
+}
+
+.mode-switcher button:checked {
+    background-color: @card_bg_color;
+    box-shadow: 0 1px 3px alpha(black, 0.12);
+}
+
+/* ===== Карточки выбора типа действия в инспекторе ===== */
+.action-kind-tile {
+    border-radius: 12px;
+    padding: 10px 8px;
+    min-height: 62px;
+    background-color: @card_bg_color;
+    border: 1px solid alpha(@window_fg_color, 0.10);
+    box-shadow: none;
+    transition: all 120ms ease;
+}
+
+.action-kind-tile:hover {
+    background-color: mix(@card_bg_color, @window_fg_color, 0.04);
+    border-color: alpha(@window_fg_color, 0.18);
+}
+
+.action-kind-tile:checked {
+    background-color: mix(@card_bg_color, @accent_bg_color, 0.15);
+    border-color: @accent_bg_color;
+    box-shadow: inset 0 0 0 1px @accent_bg_color;
+    color: @accent_color;
+}
+
+.action-kind-label {
+    font-size: 9pt;
+    font-weight: 600;
+}
+
+/* ===== Клавишные чипы для превью хоткеев ===== */
+.kbd-chip {
+    font-family: monospace;
+    font-weight: 700;
+    font-size: 10pt;
+    padding: 4px 10px;
+    border-radius: 8px;
+    background-color: @card_bg_color;
+    border: 1px solid alpha(@window_fg_color, 0.18);
+    box-shadow: 0 2px 0 alpha(@window_fg_color, 0.12);
+}
+
+.kbd-plus {
+    font-weight: 700;
+    opacity: 0.45;
+    margin-left: 2px;
+    margin-right: 2px;
+}
+
+/* ===== Бейджи и hero-карточка ===== */
+.pill-badge {
+    font-size: 8pt;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background-color: alpha(@window_fg_color, 0.09);
+}
+
+.pill-badge.recommended {
+    background-color: alpha(@success_bg_color, 0.22);
+    color: @success_color;
+}
+
+.pill-badge.warning {
+    background-color: alpha(@warning_bg_color, 0.25);
+    color: @warning_color;
+}
+
+.pill-badge.bound-pill {
+    background-color: alpha(@accent_bg_color, 0.20);
+    color: @accent_color;
+}
+
+.identify-hero {
+    background-color: mix(@card_bg_color, @accent_bg_color, 0.08);
+    border: 1px solid alpha(@accent_bg_color, 0.28);
+    border-radius: 16px;
+    padding: 18px;
+}
+
+.quick-preset-chip {
+    border-radius: 999px;
+    padding: 4px 11px;
+    font-size: 8.5pt;
+    font-weight: 600;
+}

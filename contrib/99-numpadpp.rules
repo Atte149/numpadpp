@@ -1,0 +1,8 @@
+# Numpad++ udev rules (опционально, безопасный доступ через TAG+="uaccess" вместо 0666)
+# Установка: sudo cp contrib/99-numpadpp.rules /etc/udev/rules.d/ && sudo udevadm control --reload-rules && sudo udevadm trigger
+
+# Доступ к виртуальной клавиатуре uinput для активной пользовательской сессии
+KERNEL=="uinput", SUBSYSTEM=="misc", OPTIONS+="static_node=uinput", GROUP="input", MODE="0660", TAG+="uaccess"
+
+# Доступ к USB-клавиатурам/нампадам MOSART 062a:4101 для активной пользовательской сессии
+SUBSYSTEM=="input", KERNEL=="event*", ATTRS{idVendor}=="062a", ATTRS{idProduct}=="4101", GROUP="input", MODE="0660", TAG+="uaccess"

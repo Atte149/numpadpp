@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Numpad++
+GenericName=Numpad Macro & Launcher Controller
+GenericName[ru]=Перехватчик команд и макросов нампада
+Comment=Configure macros, shortcuts and app launchers for your wireless numpad
+Comment[ru]=Настройка макросов, сочетаний клавиш и запуска приложений для нампада
+Exec=@BIN_DIR@/numpadpp-gui
+Icon=io.github.numpadpp
+Terminal=false
+Categories=Utility;Settings;GTK;
+Keywords=numpad;macro;shortcut;keyboard;evdev;
+StartupWMClass=io.github.numpadpp

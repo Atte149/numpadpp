@@ -1,0 +1,60 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  flatpak:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - name: Install build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y flatpak podman
+          sudo flatpak remote-add --if-not-exists flathub-full \
+            https://dl.flathub.org/repo/flathub.flatpakrepo
+
+      - name: Install GNOME SDK
+        run: |
+          sudo flatpak install -y flathub-full \
+            org.gnome.Platform//51 \
+            org.gnome.Sdk//51
+
+      - name: Build Flatpak
+        run: |
+          chmod +x scripts/build-flatpak.sh
+          ./scripts/build-flatpak.sh
+
+      - name: Verify bundle
+        run: |
+          flatpak info --user io.github.numpadpp | grep -E "Version|License"
+          ls -lh dist/io.github.numpadpp.flatpak
+
+      - name: Prepare release asset
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+          cp dist/io.github.numpadpp.flatpak "numpadpp-${VERSION}.flatpak"
+
+      - name: Upload workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: numpadpp-${{ github.ref_name }}
+          path: numpadpp-${{ env.VERSION }}.flatpak
+          if-no-files-found: error
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: numpadpp-${{ env.VERSION }}.flatpak
+          generate_release_notes: true
