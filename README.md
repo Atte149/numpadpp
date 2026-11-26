@@ -52,6 +52,24 @@ systemctl --user enable --now numpadpp-daemon.service
 
 После установки `Numpad++` появится в меню приложений GNOME (или запустите `~/.local/bin/numpadpp-gui`).
 
+### Flatpak (GUI)
+
+Flatpak-сборка публикуется в [GitHub Releases](https://github.com/Atte149/numpadpp/releases).
+Она содержит GUI и демон, но демону нужны права на `/dev/uinput` и evdev-узлы нампада,
+поэтому системный демон надёжнее ставить нативно (см. выше и раздел про udev).
+
+1. Установите udev-правило и нативный демон (шаги выше).
+2. Скачайте `numpadpp-<version>.flatpak` из Releases.
+3. Установите и запустите:
+
+   ```bash
+   flatpak install --user numpadpp-<version>.flatpak
+   flatpak run io.github.numpadpp
+   ```
+
+Flatpak-клиент общается с нативным демоном через
+`$XDG_RUNTIME_DIR/numpadpp/daemon.sock`.
+
 ## Как пользоваться
 
 1. Подключите нампад и проверьте, что демон видит устройства:
